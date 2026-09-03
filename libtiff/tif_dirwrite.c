@@ -2448,8 +2448,8 @@ static int TIFFWriteDirectoryTagCheckedShortArray(TIFF *tif, uint32_t *ndir,
                                                   uint16_t tag, uint32_t count,
                                                   uint16_t *value)
 {
-    assert(count < 0x80000000);
-    assert(sizeof(uint16_t) == 2);
+    if (count > UINT32_MAX / 2)
+        return (0);
     if (dir == NULL) /* Just evaluate IFD data size and increment ndir. */
     {
         EvaluateIFDdatasizeWrite(tif, count, 2, ndir);
@@ -2466,8 +2466,8 @@ static int TIFFWriteDirectoryTagCheckedSshortArray(TIFF *tif, uint32_t *ndir,
                                                    uint16_t tag, uint32_t count,
                                                    int16_t *value)
 {
-    assert(count < 0x80000000);
-    assert(sizeof(int16_t) == 2);
+    if (count > UINT32_MAX / 2)
+        return (0);
     if (dir == NULL) /* Just evaluate IFD data size and increment ndir. */
     {
         EvaluateIFDdatasizeWrite(tif, count, 2, ndir);
